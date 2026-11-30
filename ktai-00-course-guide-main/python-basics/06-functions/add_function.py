@@ -1,3 +1,6 @@
+from myfunc import add_numbers
+
+
 # def는 다시 사용할 기능에 이름을 붙입니다. 아래 두 값은 함수를 부를 때 전달받습니다.
 def add_numbers(first, second):
     # return은 계산한 값을 함수를 부른 곳으로 돌려줍니다. 화면 출력과는 다릅니다.
