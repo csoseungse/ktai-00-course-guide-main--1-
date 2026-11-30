@@ -1,4 +1,4 @@
-from myfunction import factory_sum , get_customer , getall_customer
+from myfunction import factory_sum , get_customer , getall_customer #함수정의
 
 print("start")
 
