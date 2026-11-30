@@ -14,4 +14,6 @@ def get_customer(cust_number):
     ]
     for cust in custs:
         if cust_number == cust["cust_id"]:
-            return cust
+            result = cust.copy()
+            result.pop("age", None)
+            return result

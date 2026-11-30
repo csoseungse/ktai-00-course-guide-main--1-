@@ -22,10 +22,10 @@ while(True):
           print("고객번호 입력")
           num = input("고객번호 입력 6자리:")
           result = None
-          result = get_customer(num)
-          print(result)
+          result = get_customer(num) #함수호출
+          print(f"아이디{result['cust_id']} 이름{result['name']}  ")
 
-          
+
           #고객정보 데이터에서
           #고객번호 정보 조회 해서
           #해당 고객번호 조회
