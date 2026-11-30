@@ -1,10 +1,10 @@
-from myfunction import factory_sum
+from myfunction import factory_sum , get_customer 
 
 print("start")
 
 
 while(True):
-    cmd = input("input command:(q,add, fac)")
+    cmd = input("input command:(q,add, fac, get)")
     if cmd == "q":
             break
     elif cmd == "add":
@@ -18,6 +18,17 @@ while(True):
           num = int(input("수 한개 입력:"))
           total = factory_sum(num)
           print(f"결과는: {total}")
+    elif cmd == "get":
+          print("고객번호 입력")
+          num = input("고객번호 입력 6자리:")
+          result = None
+          result = get_customer(num)
+          print(result)
+
+          
+          #고객정보 데이터에서
+          #고객번호 정보 조회 해서
+          #해당 고객번호 조회
     
 
 print("end")
