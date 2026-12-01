@@ -14,9 +14,23 @@ cust2["cust_name"] = "김철수"
 cust2["cust_age"] = 30
 cust2["cust_level"] = 2
 
-cust_db.append(cust2)
+cust_db.append(cust)
+
+cust3 = dict() # 고객정보를 담을 딕셔너리 생성
+cust3["cust_id"] = "id003"
+cust3["cust_name"] = "이말자"
+cust3["cust_age"] = 50
+cust3["cust_level"] = 3
+
+cust_db.append(cust3)
 
 print(cust_db)
+
+input_id = "id002"
+for index,cus in enumerate(cust_db):
+    print(index,cus)
+    if cus['cust_id'] == input_id:
+        cust_db.pop(index)
 
 # 전체 조회 출력 이쁘게
 # id, name, age, level

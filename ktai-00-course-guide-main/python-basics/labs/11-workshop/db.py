@@ -7,13 +7,19 @@ cust_db = [
 
 def insert(id:str, name:str, age:int, level:int):
     """ 고객 정보를 입력합니다. """
-    cust = {}
+    print(type(id), type(name), type(age), type(level))
+    for customer in cust_db:
+        if customer['id'] == id:
+            print("이미 존재하는 고객입니다.")
+            return None
+
+    cust = dict() # 고객정보를 담을 딕셔너리 생성
     cust["cust_id"] = id
     cust["cust_name"] = name
     cust["cust_age"] = age
     cust["cust_level"] = level
     cust_db.append(cust)
-    print(f"{len(cust_db)}개의 고객 정보가 입력되었습니다.")
+    return cust
 
 def select_all():
     print("전체 고객 정보 리턴:")
@@ -36,15 +42,12 @@ def delete(id):
             return
     print("고객을 찾을 수 없습니다.")
 
-def update(id, name=None, age=None, level=None):
+def update(id:str, name:str, age:int, level:int):
     for customer in cust_db:
         if customer['cust_id'] == id:
-            if name is not None:
-                customer['cust_name'] = name
-            if age is not None:
-                customer['cust_age'] = age
-            if level is not None:
-                customer['cust_level'] = level
+            customer['cust_name'] = name
+            customer['cust_age'] = age
+            customer['cust_level'] = level
             print("고객 정보가 수정되었습니다.")
-            return
+            return customer
     print("고객을 찾을 수 없습니다.")
