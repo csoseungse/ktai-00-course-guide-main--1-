@@ -1,8 +1,9 @@
 cust_db = [
     {"id": "id001", "name": "홍길동", "age": 25, "level": 1},
-    {"id": "id002", "name": "김철수", "age": 30, "level": 2},
+    {"id": "id002", "name": "김말자", "age": 30, "level": 2},
     {"id": "id003", "name": "이말자", "age": 50, "level": 3},
     {"id": "id004", "name": "박영희", "age": 28, "level": 2},
+    {"id": "id005", "name": "이말자", "age": 35, "level": 1}
 ]
 
 def insert(id:str, name:str, age:int, level:int):

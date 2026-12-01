@@ -20,6 +20,8 @@ def menu():
     print("3. 고객조회")
     print("4. 고객삭제")
     print("5. 고객수정")
+    print("6. 이름조회")
+    print("7. 이름부분조회")
 
 # 1.고객등록 화면
 def create():
@@ -77,8 +79,35 @@ def update():
     else:
         print(f"{customer['id']} 고객 정보가 수정되었습니다.")
 
+# 이름으로 고객 조회
+def search_by_name():
+    print("~~~~~~~~~~")
+    print("이름으로 고객 조회 화면")
+    name = input("조회할 고객 이름:")
+    customers = []
+    for customer in select_all():
+        if customer['name'] == name:
+            customers.append(customer)
+    if customers:
+        for customer in customers:
+            print(f"ID: {customer['id']}\t 이름: {customer['name']}\t 나이: {customer['age']}\t 레벨: {set_level(customer['level'])}")
+    else:
+        print("고객을 찾을 수 없습니다.")
 
-
+# 성빼고 이름만으로 고객조회
+def search_by_name_partial():
+    print("~~~~~~~~~~")
+    print("이름으로 고객 조회 화면")
+    name = input("조회할 고객 이름:")
+    customers = []
+    for customer in select_all():
+        if name in customer['name']:
+            customers.append(customer)
+    if customers:
+        for customer in customers:
+            print(f"ID: {customer['id']}\t 이름: {customer['name']}\t 나이: {customer['age']}\t 레벨: {set_level(customer['level'])}")
+    else:
+        print("고객을 찾을 수 없습니다.")
 
 # main 화면
 def app():
