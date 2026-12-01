@@ -47,7 +47,12 @@ def get ():
     print(f"나이 평균: {result['avg']}")
     for customer in result['customers']:
         print(f"ID: {customer['id']}\t 이름: {customer['name']}\t 나이: {customer['age']}\t 레벨: {set_level(customer['level'])}")
-
+    #나이의 합계 출력
+    total_age = sum(customer['age'] for customer in result['customers'])
+    print(f"나이 합계: {total_age}")
+    #나이의 평균 출력
+    avg_age = total_age / len(result['customers']) if result['customers'] else 0
+    print(f"나이 평균: {avg_age}")
 
 def read():
     print("~~~~~~~~~~")
