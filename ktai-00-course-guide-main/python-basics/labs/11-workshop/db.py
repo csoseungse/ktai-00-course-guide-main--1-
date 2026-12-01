@@ -35,6 +35,7 @@ def select_one(id):
     return None
 
 def delete(id):
+    # 삭제하고자 하는  id 가 존재하는지 확인 후 삭제
     for customer in cust_db:
         if customer['cust_id'] == id:
             cust_db.remove(customer)
