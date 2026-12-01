@@ -1,3 +1,6 @@
+
+from db import insert, select_all, select_one, delete as remove, update as modify
+
 # menu 화면
 def menu():
     print("고객관리 app")
@@ -15,19 +18,45 @@ def create():
     name = input("이름:")
     age = input("나이:")
     level = input("레벨:")
-        
+    insert(id, name, int(age), int(level))
+
 def get ():
     print("~~~~~~~~~~")
     print("고객 전체조회 화면")
+    customers = select_all()
+    for customer in customers:
+        print(f"ID: {customer['id']}\t 이름: {customer['name']}\t 나이: {customer['age']}\t 레벨: {customer['level']}")
+
 def read():
     print("~~~~~~~~~~")
-    print("고객조회 화면")  
+    print("고객 한명 조회 화면")  
+    cust_id = input("조회할 고객 아이디:")
+    cust =select_one(cust_id)
+    if cust:
+        print(f"ID: {cust['id']}\t 이름: {cust['name']}\t 나이: {cust['age']}\t 레벨: {cust['level']}")
+
 def delete():
     print("~~~~~~~~~~")
     print("고객삭제 화면")
+    cust_id = input("삭제할 고객 아이디:")
+    cust = select_one(cust_id)
+    if cust:
+        remove(cust_id)
+        print(f"삭제된 고객 정보: ID: {cust['id']}, 이름: {cust['name']}, 나이: {cust['age']}, 레벨: {cust['level']}")
+
 def update():
     print("~~~~~~~~~~")
     print("고객수정 화면")
+    cust_id = input("수정할 고객 아이디:")
+    name = input("수정할 이름(수정하지 않으려면 엔터):")
+    age = input("수정할 나이(수정하지 않으려면 엔터):")
+    level = input("수정할 레벨(수정하지 않으려면 엔터):")
+    age = int(age) if age else None
+    level = int(level) if level else None
+    cust = select_one(cust_id)
+    if cust:
+        modify(cust_id, name=name, age=age, level=level) 
+        print(f"수정된 고객 정보: ID: {cust['id']}, 이름: {cust['name']}, 나이: {cust['age']}, 레벨: {cust['level']}")   
 
 
 # main 화면
