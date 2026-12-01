@@ -1,6 +1,17 @@
 
 from db import insert, select_all, select_one, delete as remove, update as modify
 
+
+def set_level(level:int):
+    if level == 1:
+        return "gold"
+    elif level == 2:
+        return "silever"
+    elif level == 3:
+        return "bronze"
+    else:
+        return "none"
+
 # menu 화면
 def menu():
     print("고객관리 app")
@@ -28,9 +39,9 @@ def create():
 def get ():
     print("~~~~~~~~~~")
     print("고객 전체조회 화면")
-    customers = select_one()
-    for customer in [cust_id] == id:
-        print(f"ID: {customer['id']}\t 이름: {customer['name']}\t 나이: {customer['age']}\t 레벨: {customer['level']}")
+    customers = select_all()
+    for customer in customers:
+        print(f"ID: {customer['id']}\t 이름: {customer['name']}\t 나이: {customer['age']}\t 레벨: {set_level(customer['level'])}")
 
 def read():
     print("~~~~~~~~~~")
@@ -40,17 +51,16 @@ def read():
     if cust== None:
         print("고객을 찾을 수 없습니다.")
     else:
-        print(f"ID: {cust['id']}\t 이름: {cust['name']}\t 나이: {cust['age']}\t 레벨: {cust['level']}")
+        print(f"ID: {cust['id']}\t 이름: {cust['name']}\t 나이: {cust['age']}\t 레벨: {set_level(cust['level'])}")
 
 def delete():
     print("~~~~~~~~~~")
     print("고객삭제 화면")
     cust_id = input("삭제할 고객 아이디:")
-    cust = select_one(cust_id)
+    cust = remove(cust_id)
     if cust== None:
         print("고객을 찾을 수 없습니다.")
     else:
-        remove(cust_id)
         print(f"삭제된 고객 정보: ID: {cust['id']}")
 
 

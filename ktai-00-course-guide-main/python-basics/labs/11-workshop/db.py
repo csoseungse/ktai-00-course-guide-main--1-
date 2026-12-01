@@ -38,10 +38,14 @@ def delete(id):
     # 삭제하고자 하는  id 가 존재하는지 확인 후 삭제
     for customer in cust_db:
         if customer['cust_id'] == id:
-            cust_db.remove(customer)
-            print("고객 정보가 삭제되었습니다.")
-            return
-    print("고객을 찾을 수 없습니다.")
+            break
+    else:
+        return None
+    for index, cust in enumerate(cust_db):
+        if cust['cust_id'] == id:
+            cust_db.pop(index)
+            return cust
+
 
 def update(id:str, name:str, age:int, level:int):
     for customer in cust_db:
