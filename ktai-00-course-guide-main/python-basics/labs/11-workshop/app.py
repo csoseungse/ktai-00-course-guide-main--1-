@@ -6,7 +6,7 @@ def set_level(level:int):
     if level == 1:
         return "gold"
     elif level == 2:
-        return "silever"
+        return "silver"
     elif level == 3:
         return "bronze"
     else:
@@ -41,9 +41,13 @@ def create():
 def get ():
     print("~~~~~~~~~~")
     print("고객 전체조회 화면")
-    customers = select_all()
-    for customer in customers:
+    #customers type: list[dict]
+    # 2 개가 나오게 (고객리스트, 나이평균)
+    result = select_all()
+    print(f"나이 평균: {result['avg']}")
+    for customer in result['customers']:
         print(f"ID: {customer['id']}\t 이름: {customer['name']}\t 나이: {customer['age']}\t 레벨: {set_level(customer['level'])}")
+
 
 def read():
     print("~~~~~~~~~~")
@@ -84,10 +88,7 @@ def search_by_name():
     print("~~~~~~~~~~")
     print("이름으로 고객 조회 화면")
     name = input("조회할 고객 이름:")
-    customers = []
-    for customer in select_all():
-        if customer['name'] == name:
-            customers.append(customer)
+    customers = search_by_name(name)
     if customers:
         for customer in customers:
             print(f"ID: {customer['id']}\t 이름: {customer['name']}\t 나이: {customer['age']}\t 레벨: {set_level(customer['level'])}")
@@ -127,6 +128,10 @@ def app():
             delete()               
         elif cmd == "5":
             update()       
+        elif cmd == "6":
+            search_by_name()
+        elif cmd == "7":
+            search_by_name_partial()
 
 if __name__ == "__main__":
     print("start")

@@ -14,23 +14,23 @@ def insert(id:str, name:str, age:int, level:int):
             print("이미 존재하는 고객입니다.")
             return None
 
-    cust = dict() # 고객정보를 담을 딕셔너리 생성
-    cust["cust_id"] = id
-    cust["cust_name"] = name
-    cust["cust_age"] = age
-    cust["cust_level"] = level
+    cust = {"id": id, "name": name, "age": age, "level": level}
     cust_db.append(cust)
     return cust
 
 def select_all():
     print("전체 고객 정보 리턴:")
+    result = dict()
+    result['avg'] = 40
+    result['customers'] = cust_db
+    
+    return result
 
-    return cust_db
 
 def select_one(id):
     for customer in cust_db:
-        if customer['cust_id'] == id:
-            print(f"고객 정보: ID: {customer['cust_id']}, 이름: {customer['cust_name']}, 나이: {customer['cust_age']}, 레벨: {customer['cust_level']}")
+        if customer['id'] == id:
+            print(f"고객 정보: ID: {customer['id']}, 이름: {customer['name']}, 나이: {customer['age']}, 레벨: {customer['level']}")
             return customer
     print("고객을 찾을 수 없습니다.")
     return None
@@ -38,22 +38,46 @@ def select_one(id):
 def delete(id):
     # 삭제하고자 하는  id 가 존재하는지 확인 후 삭제
     for customer in cust_db:
-        if customer['cust_id'] == id:
+        if customer['id'] == id:
             break
     else:
         return None
     for index, cust in enumerate(cust_db):
-        if cust['cust_id'] == id:
+        if cust['id'] == id:
             cust_db.pop(index)
             return cust
 
 
-def update(id:str, name:str, age:int, level:int):
+def update(id: str, name: str, age: str, level: str):
     for customer in cust_db:
-        if customer['cust_id'] == id:
-            customer['cust_name'] = name
-            customer['cust_age'] = age
-            customer['cust_level'] = level
+        if customer['id'] == id:
+            if name:
+                customer['name'] = name
+            if age:
+                customer['age'] = int(age)
+            if level:
+                customer['level'] = int(level)
             print("고객 정보가 수정되었습니다.")
             return customer
     print("고객을 찾을 수 없습니다.")
+
+def search_by_name(name: str):
+    customers = []
+    for customer in cust_db:
+        if customer['name'] == name:
+            customers.append(customer)
+    return customers
+
+def search_by_name_partial(name: str):
+    customers = []
+    for customer in cust_db:
+        if name in customer['name']:
+            customers.append(customer)
+    return customers
+
+def search_by_level(level: int):
+    customers = []
+    for customer in cust_db:
+        if customer['level'] == level:
+            customers.append(customer)
+    return customers
