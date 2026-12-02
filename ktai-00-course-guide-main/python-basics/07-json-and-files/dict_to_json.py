@@ -5,3 +5,5 @@ student = {"name": "민지", "age": 20}
 # ensure_ascii=False는 한글이 눈에 보이게 출력하는 설정입니다. 먼저 준비된 상태로 사용합니다.
 text = json.dumps(student, ensure_ascii=False)
 print("JSON:", text)
+
+#javascript object notation
